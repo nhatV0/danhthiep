@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bộ nhận diện thương hiệu – Brand Kit</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1020; --ink-2:#121833; --line:#232b4d; --mute:#94a3b8; --paper:#f8fafc;
+    --indigo:#6366f1; --indigo-d:#4f46e5; --violet:#7c3aed; --pink:#f472b6; --mint:#34d399;
+    --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#f472b6 100%);
+    --display:'Be Vietnam Pro',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:#e2e8f0;font-family:var(--display);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.top{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+  h1{font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:10px 0 12px}
+  h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .lead{color:var(--mute);max-width:680px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  .sec-head p{color:var(--mute);font-size:15px;max-width:640px}
+
+  /* editor */
+  .editor{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .editor .wrap{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px;padding-top:12px;padding-bottom:12px;align-items:end}
+  .editor label{font-size:11px;color:var(--mute);font-family:var(--mono);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+  .editor input{width:100%;background:var(--ink-2);border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+  .editor input:focus{outline:2px solid var(--indigo);border-color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:8px;padding:9px 14px;font:600 14px var(--display);background:var(--grad);color:#fff;white-space:nowrap}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:#e2e8f0}
+  .btn:hover{filter:brightness(1.1)}
+  @media (max-width:900px){.editor .wrap{grid-template-columns:1fr 1fr}.editor{position:static}}
+
+  /* logo */
+  .logo-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+  .tile{border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;align-items:center;justify-content:center;min-height:220px;position:relative}
+  .tile .cap{position:absolute;left:14px;bottom:10px;font:11px var(--mono);color:var(--mute)}
+  .tile.light{background:var(--paper)} .tile.light .cap{color:#64748b}
+  .tile.grad{background:var(--grad);border:0} .tile.grad .cap{color:#fff9}
+  @media (max-width:900px){.logo-grid{grid-template-columns:1fr}}
+
+  /* the mark */
+  .mark{--s:96px;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.28);background:var(--grad);display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*.045);flex:none;box-shadow:0 calc(var(--s)*.1) calc(var(--s)*.3) calc(var(--s)*-.1) #7c3aed80}
+  .mark span{font:800 calc(var(--s)*.38)/1 var(--display);letter-spacing:-.05em;color:#fff}
+  .mark i{width:calc(var(--s)*.055);height:calc(var(--s)*.3);background:#fff;opacity:.85;border-radius:calc(var(--s)*.03)}
+  .mark.mono{background:#0b1020} .mark.white{background:#fff} .mark.white span{color:#4f46e5} .mark.white i{background:#f472b6}
+  .lockup{display:flex;align-items:center;gap:18px}
+  .wordmark{font:800 34px/1 var(--display);letter-spacing:-.035em;color:#fff}
+  .wordmark b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .light .wordmark{color:#0b1020}
+  .tagline{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .rule{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;color:#cbd5e1}
+  .rule strong{display:block;margin-bottom:4px;font-size:13px}
+  .rule.do strong{color:var(--mint)} .rule.dont strong{color:#fb7185}
+  @media (max-width:700px){.rules{grid-template-columns:1fr}}
+
+  /* colors */
+  .colors{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--ink-2)}
+  .sw .chip{height:110px}
+  .sw .meta{padding:10px 12px;font-size:13px}
+  .sw .meta b{display:block} .sw .meta code{font:12px var(--mono);color:var(--mute)}
+  .sw.wide{grid-column:span 2}
+  @media (max-width:900px){.colors{grid-template-columns:repeat(2,1fr)}}
+
+  /* type */
+  .type{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .spec{border:1px solid var(--line);border-radius:16px;padding:24px}
+  .spec .big{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .spec.mono .big{font-family:var(--mono);font-weight:600;font-size:44px;letter-spacing:0}
+  .spec p{color:var(--mute);font-size:14px;margin-top:12px}
+  .scale div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:10px 0}
+  .scale code{font:12px var(--mono);color:var(--mute)}
+  @media (max-width:800px){.type{grid-template-columns:1fr}}
+
+  /* assets */
+  .asset{margin-bottom:40px}
+  .asset-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .asset-head h3{font-size:18px;font-weight:700}
+  .asset-head code{font:12px var(--mono);color:var(--mute);margin-left:8px}
+  .stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#060912;position:relative}
+  .stage .scaler{transform-origin:0 0}
+  .note{font-size:13px;color:var(--mute);margin-top:8px}
+
+  /* ====== ART BOARDS (true pixel sizes) ====== */
+  .ab{position:relative;overflow:hidden;background:#0b1020;color:#fff;font-family:var(--display)}
+  .ab .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .ab .grid-bg{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+  .code-line{font-family:var(--mono);color:#a5b4fc}
+  .code-line .k{color:#f472b6}.code-line .s{color:#34d399}.code-line .c{color:#64748b}
+  .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #6366f155;background:#6366f11a;color:#c7d2fe;border-radius:999px;font-weight:500}
+  .pill .dot{border-radius:50%;background:var(--mint)}
+  .gt{background:linear-gradient(135deg,#818cf8 0%,#c084fc 50%,#f472b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* FB cover 1640x624 */
+  #cover{width:1640px;height:624px}
+  #cover .content{position:absolute;left:520px;right:150px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+  #cover .name{font-size:92px;font-weight:800;letter-spacing:-.04em;line-height:1.02}
+  #cover .role{font-size:34px;color:#cbd5e1;margin-top:14px;font-weight:500}
+  #cover .pill{font-size:22px;padding:10px 20px;align-self:flex-start;margin-bottom:26px}
+  #cover .pill .dot{width:12px;height:12px}
+  #cover .code{position:absolute;right:150px;bottom:64px;font-size:22px;text-align:right}
+  #cover .tags{display:flex;gap:12px;margin-top:30px}
+  #cover .tags span{font:600 20px var(--mono);padding:8px 16px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1a;color:#e0e7ff}
+  .safe{position:absolute;pointer-events:none;border:2px dashed #f472b6;display:none}
+  .show-safe .safe{display:block}
+  .safe em{position:absolute;top:4px;left:8px;font:600 16px var(--mono);color:#f472b6;font-style:normal}
+
+  /* FB avatar 1080 */
+  #avatar{width:1080px;height:1080px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1e1b4b,#0b1020 70%)}
+  #avatar .mark{--s:620px;box-shadow:none}
+  #fav .mark,#card-front .mark{box-shadow:none}
+
+  /* OG 1200x630 */
+  #og{width:1200px;height:630px;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
+  #og .name{font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:1.02}
+  #og .role{font-size:30px;color:#cbd5e1;margin-top:14px}
+  #og .foot{display:flex;justify-content:space-between;align-items:center;font:600 24px var(--mono);color:#a5b4fc;position:relative}
+
+  /* Business card 1050x600 (3.5x2in @300dpi) */
+  #card-front,#card-back{width:1050px;height:600px}
+  #card-front{display:grid;place-items:center;background:var(--grad)}
+  #card-front .mark{--s:240px;background:#0b1020}
+  #card-back{padding:70px 76px;display:flex;flex-direction:column;justify-content:space-between;background:#0b1020}
+  #card-back .name{font-size:58px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+  #card-back .role{font-size:24px;color:#a5b4fc;margin-top:6px;font-weight:500}
+  #card-back ul{list-style:none;font:500 22px var(--mono);color:#cbd5e1;display:grid;gap:10px}
+  #card-back ul li span{color:#f472b6;display:inline-block;width:34px}
+  #card-back .bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--grad)}
+
+  /* Post 1080x1350 */
+  #post{width:1080px;height:1350px;padding:90px;display:flex;flex-direction:column}
+  #post .kicker{font:600 26px var(--mono);color:#f472b6;letter-spacing:.12em;text-transform:uppercase}
+  #post .title{font-size:104px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:26px}
+  #post .body{font-size:32px;color:#cbd5e1;margin-top:34px;line-height:1.45;max-width:820px}
+  #post .shot{margin-top:auto;border-radius:28px;border:1px solid #ffffff1f;background:#121833;height:430px;overflow:hidden;position:relative}
+  #post .shot .bar{height:54px;border-bottom:1px solid #ffffff14;display:flex;gap:12px;align-items:center;padding:0 22px}
+  #post .shot .bar i{width:16px;height:16px;border-radius:50%;background:#334155}
+  #post .shot .lines{padding:34px;display:grid;gap:18px}
+  #post .shot .lines div{height:22px;border-radius:8px;background:#ffffff12}
+  #post .foot{display:flex;justify-content:space-between;align-items:center;margin-top:44px}
+  #post .foot .mark{--s:84px}
+  #post .foot .h{font:600 26px var(--mono);color:#a5b4fc}
+
+  /* Favicon 512 */
+  #fav{width:512px;height:512px;background:transparent;display:grid;place-items:center}
+  #fav .mark{--s:512px;box-shadow:none}
+
+  footer{padding:40px 0 80px;color:var(--mute);font-size:14px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#fff;color:#0b1020;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Brand Kit · v1.0</div>
+    <h1>Bộ nhận diện thương hiệu<br><span class="gt" data-bind="name">Nguyễn Văn A</span></h1>
+    <p class="lead">Logo, màu sắc, phông chữ và toàn bộ ấn phẩm cho fanpage, website, danh thiếp. Sửa tên ở thanh bên dưới: mọi ấn phẩm cập nhật theo, rồi bấm <b>Tải PNG</b> để lấy file đúng kích thước.</p>
+  </div>
+</header>
+
+<div class="editor">
+  <div class="wrap">
+    <div><label>Họ tên</label><input id="f-name" value="Nguyễn Văn A"></div>
+    <div><label>Chữ viết tắt</label><input id="f-initials" value="NA" maxlength="3"></div>
+    <div><label>Chức danh</label><input id="f-role" value="Frontend Developer & UI/UX Designer"></div>
+    <div><label>Website</label><input id="f-site" value="nguyenvana.dev"></div>
+    <div><label>Email</label><input id="f-email" value="contact@nguyenvana.dev"></div>
+    <div><button class="btn ghost" id="toggle-safe" type="button">Hiện vùng an toàn</button></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- LOGO -->
+  <section id="logo">
+    <div class="sec-head">
+      <div><div class="eyebrow">01</div><h2>Logo</h2></div>
+      <p>Biểu tượng là chữ viết tắt trên ô vuông bo góc màu chuyển, kèm một con trỏ nhấp nháy: dấu hiệu của người viết code. Dùng bản ngang ở header web, bản vuông cho avatar, favicon, con dấu.</p>
+    </div>
+    <div class="logo-grid">
+      <div class="tile">
+        <div class="lockup"><div class="mark"><span data-bind="initials">NA</span><i></i></div>
+          <div><div class="wordmark" data-bind-html="wordmark">nguyenvana<b>.dev</b></div><div class="tagline" data-bind="role">Frontend Developer & UI/UX Designer</div></div></div>
+        <span class="cap">Bản ngang · nền tối</span>
+      </div>
+      <div class="tile light"><div class="lockup"><div class="mark" style="--s:72px"><span data-bind="initials">NA</span><i></i></div><div class="wordmark" style="font-size:26px" data-bind-html="wordmark">nguyenvana<b>.dev</b></div></div><span class="cap">Nền sáng</span></div>
+      <div class="tile grad" style="gap:22px"><div class="mark white"><span data-bind="initials">NA</span><i></i></div><div class="mark mono"><span data-bind="initials">NA</span><i></i></div><span class="cap">Trên nền màu / một màu</span></div>
+    </div>
+    <div class="rules">
+      <div class="rule do"><strong>Nên</strong>Chừa khoảng trống quanh logo tối thiểu bằng 1/4 cạnh biểu tượng. Biểu tượng nhỏ nhất 24px trên màn hình, 8mm khi in.</div>
+      <div class="rule dont"><strong>Không nên</strong>Kéo méo, đổi màu chuyển, thêm viền hay bóng đổ, đặt trên ảnh rối mà không có lớp nền tối phía sau.</div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section id="colors">
+    <div class="sec-head">
+      <div><div class="eyebrow">02</div><h2>Màu sắc</h2></div>
+      <p>Giữ đúng tông tím chàm của website hiện tại, thêm hồng làm điểm nhấn và xanh mint cho trạng thái "sẵn sàng". Nền tối chiếm phần lớn, màu chuyển chỉ dùng cho điểm nhấn. Bấm vào ô màu để chép mã.</p>
+    </div>
+    <div class="colors">
+      <div class="sw wide" data-copy="linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #F472B6 100%)"><div class="chip" style="background:var(--grad)"></div><div class="meta"><b>Gradient thương hiệu</b><code>#4F46E5 → #7C3AED → #F472B6</code></div></div>
+      <div class="sw" data-copy="#4F46E5"><div class="chip" style="background:#4f46e5"></div><div class="meta"><b>Indigo</b><code>#4F46E5 · chính</code></div></div>
+      <div class="sw" data-copy="#7C3AED"><div class="chip" style="background:#7c3aed"></div><div class="meta"><b>Violet</b><code>#7C3AED</code></div></div>
+      <div class="sw" data-copy="#F472B6"><div class="chip" style="background:#f472b6"></div><div class="meta"><b>Pink</b><code>#F472B6 · nhấn</code></div></div>
+      <div class="sw" data-copy="#34D399"><div class="chip" style="background:#34d399"></div><div class="meta"><b>Mint</b><code>#34D399 · trạng thái</code></div></div>
+      <div class="sw" data-copy="#0B1020"><div class="chip" style="background:#0b1020;border-bottom:1px solid var(--line)"></div><div class="meta"><b>Ink</b><code>#0B1020 · nền</code></div></div>
+      <div class="sw" data-copy="#121833"><div class="chip" style="background:#121833"></div><div class="meta"><b>Ink 2</b><code>#121833 · thẻ</code></div></div>
+      <div class="sw" data-copy="#A5B4FC"><div class="chip" style="background:#a5b4fc"></div><div class="meta"><b>Lavender</b><code>#A5B4FC · chữ phụ</code></div></div>
+      <div class="sw" data-copy="#94A3B8"><div class="chip" style="background:#94a3b8"></div><div class="meta"><b>Slate</b><code>#94A3B8 · chữ mờ</code></div></div>
+      <div class="sw" data-copy="#F8FAFC"><div class="chip" style="background:#f8fafc"></div><div class="meta"><b>Paper</b><code>#F8FAFC · nền sáng</code></div></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <div class="sec-head">
+      <div><div class="eyebrow">03</div><h2>Phông chữ</h2></div>
+      <p>Cả hai phông đều miễn phí trên Google Fonts và hiển thị đủ dấu tiếng Việt.</p>
+    </div>
+    <div class="type">
+      <div class="spec">
+        <div class="eyebrow" style="color:var(--mute)">Tiêu đề & nội dung</div>
+        <div class="big" style="margin-top:10px">Be Vietnam Pro</div>
+        <p>Thiết kế bởi người Việt, dấu đặt gọn, đẹp ở cỡ lớn. Tiêu đề dùng ExtraBold 800, khoảng cách chữ −3%. Nội dung dùng Regular 400 / Medium 500.</p>
+        <div class="scale" style="margin-top:16px">
+          <div><span style="font-size:40px;font-weight:800;letter-spacing:-.03em">Tiêu đề lớn</span><code>800 · 40–96px</code></div>
+          <div><span style="font-size:24px;font-weight:700">Tiêu đề mục</span><code>700 · 24px</code></div>
+          <div><span style="font-size:16px">Nội dung đọc thoải mái, rõ ràng.</span><code>400 · 16px</code></div>
+        </div>
+      </div>
+      <div class="spec mono">
+        <div class="eyebrow" style="color:var(--mute)">Điểm nhấn kỹ thuật</div>
+        <div class="big" style="margin-top:10px">JetBrains Mono</div>
+        <p>Dùng cho nhãn nhỏ, thẻ công nghệ, đoạn code trang trí, số liệu. Luôn viết hoa + giãn chữ 12% khi làm nhãn.</p>
+        <div class="scale" style="margin-top:16px">
+          <div><span class="code-line" style="font-size:18px"><span class="k">const</span> dev = <span class="s">'hello'</span>;</span><code>400 · 18px</code></div>
+          <div><span style="font:600 12px var(--mono);letter-spacing:.12em;color:var(--pink)">NHÃN · EYEBROW</span><code>600 · 12px</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSETS -->
+  <section id="assets">
+    <div class="sec-head">
+      <div><div class="eyebrow">04</div><h2>Ấn phẩm</h2></div>
+      <p>Mỗi ấn phẩm hiển thị thu nhỏ nhưng được dựng đúng kích thước gốc. Bấm <b>Tải PNG</b> để lưu file sắc nét (gấp đôi độ phân giải).</p>
+    </div>
+
+    <div class="asset" data-asset="cover">
+      <div class="asset-head"><h3>Ảnh bìa Fanpage Facebook<code>1640 × 624</code></h3><button class="btn" data-dl="cover">Tải PNG</button></div>
+      <div class="stage"><div class="scaler">
+        <div class="ab" id="cover">
+          <div class="glow" style="width:620px;height:620px;background:#4f46e5;left:340px;top:-260px"></div>
+          <div class="glow" style="width:520px;height:520px;background:#db2777;right:-120px;bottom:-280px;opacity:.4"></div>
+          <div class="grid-bg"></div>
+          <div class="content">
+            <div class="pill"><span class="dot"></span>Sẵn sàng nhận dự án mới</div>
+            <div class="name" data-bind="name">Nguyễn Văn A</div>
+            <div class="role" data-bind="role">Frontend Developer & UI/UX Designer</div>
+            <div class="tags"><span>React</span><span>Next.js</span><span>Tailwind</span><span>Figma</span></div>
+          </div>
+          <div class="code code-line"><span class="c">// </span><span data-bind="site">nguyenvana.dev</span></div>
+          <div class="safe" style="left:205px;right:205px;top:0;bottom:0"><em>vùng hiển thị trên điện thoại</em></div>
+          <div class="safe" style="left:40px;bottom:30px;width:420px;height:300px;border-color:#fbbf24"><em style="color:#fbbf24">avatar che</em></div>
+        </div>
+      </div></div>
+      <p class="note">Điện thoại cắt bớt hai bên nên nội dung chính nằm giữa; góc dưới bên trái để trống cho ảnh đại diện. Bấm "Hiện vùng an toàn" để xem.</p>
+    </div>
+
+    <div class="asset" data-asset="avatar">
+      <div class="asset-head"><h3>Ảnh đại diện Fanpage<code>1080 × 1080</code></h3><button class="btn" data-dl="avatar">Tải PNG</button></div>
+      <div class="stage" style="max-width:360px"><div class="scaler">
+        <div class="ab" id="avatar"><div class="mark"><span data-bind="initials">NA</span><i></i></div></div>
+      </div></div>
+      <p class="note">Facebook cắt ảnh đại diện thành hình tròn: biểu tượng đã nằm gọn trong vòng tròn.</p>
+    </div>
+
+    <div class="asset" data-asset="og">
+      <div class="asset-head"><h3>Ảnh chia sẻ website (Open Graph)<code>1200 × 630</code></h3><button class="btn" data-dl="og">Tải PNG</button></div>
+      <div class="stage" style="max-width:820px"><div class="scaler">
+        <div class="ab" id="og">
+          <div class="glow" style="width:520px;height:520px;background:#7c3aed;right:-140px;top:-220px"></div>
+          <div class="grid-bg"></div>
+          <div class="lockup" style="position:relative"><div class="mark" style="--s:84px"><span data-bind="initials">NA</span><i></i></div><div class="wordmark" style="font-size:34px" data-bind-html="wordmark">nguyenvana<b>.dev</b></div></div>
+          <div style="position:relative"><div class="name">Xin chào, tôi là<br><span class="gt" data-bind="name">Nguyễn Văn A</span></div><div class="role" data-bind="role">Frontend Developer & UI/UX Designer</div></div>
+          <div class="foot"><span>Portfolio · Dự án · Liên hệ</span><span style="color:#f472b6">→</span></div>
+        </div>
+      </div></div>
+      <p class="note">Ảnh hiện ra khi dán link website lên Facebook, Zalo, Messenger.</p>
+    </div>
+
+    <div class="asset" data-asset="post">
+      <div class="asset-head"><h3>Mẫu bài đăng Fanpage<code>1080 × 1350</code></h3><button class="btn" data-dl="post">Tải PNG</button></div>
+      <div class="stage" style="max-width:420px"><div class="scaler">
+        <div class="ab" id="post">
+          <div class="glow" style="width:600px;height:600px;background:#4f46e5;left:-200px;top:-200px;opacity:.45"></div>
+          <div class="grid-bg"></div>
+          <div style="position:relative">
+            <div class="kicker" contenteditable="true" spellcheck="false">Dự án mới</div>
+            <div class="title" contenteditable="true" spellcheck="false">Tên dự án<br><span class="gt">viết ở đây</span></div>
+            <div class="body" contenteditable="true" spellcheck="false">Một câu mô tả ngắn: làm gì, cho ai, dùng công nghệ nào.</div>
+          </div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="lines"><div style="width:62%"></div><div style="width:88%"></div><div style="width:74%"></div><div style="width:40%;background:linear-gradient(90deg,#6366f1,#f472b6)"></div></div></div>
+          <div class="foot"><div class="lockup"><div class="mark"><span data-bind="initials">NA</span><i></i></div><div class="h" data-bind="site">nguyenvana.dev</div></div><div class="h" style="color:#f472b6">#portfolio</div></div>
+        </div>
+      </div></div>
+      <p class="note">Bấm thẳng vào chữ trên ảnh để sửa tiêu đề, mô tả. Khung xám là chỗ đặt ảnh chụp dự án (thay bằng ảnh thật khi đăng).</p>
+    </div>
+
+    <div class="asset" data-asset="card">
+      <div class="asset-head"><h3>Danh thiếp<code>1050 × 600 · 90×54mm in 300dpi</code></h3><span style="display:flex;gap:8px"><button class="btn" data-dl="card-front">Tải mặt trước</button><button class="btn" data-dl="card-back">Tải mặt sau</button></span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="stage"><div class="scaler"><div class="ab" id="card-front"><div class="mark"><span data-bind="initials">NA</span><i></i></div></div></div></div>
+        <div class="stage"><div class="scaler"><div class="ab" id="card-back">
+          <div class="bar"></div>
+          <div class="mark" style="--s:110px;position:absolute;right:76px;top:70px;box-shadow:none"><span data-bind="initials">NA</span><i></i></div>
+          <div><div class="name" data-bind="name">Nguyễn Văn A</div><div class="role" data-bind="role">Frontend Developer & UI/UX Designer</div></div>
+          <ul><li><span>@</span><b style="font-weight:500" data-bind="email">contact@nguyenvana.dev</b></li><li><span>↗</span><b style="font-weight:500" data-bind="site">nguyenvana.dev</b></li><li><span>⌖</span>TP. Hồ Chí Minh</li></ul>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="asset" data-asset="fav">
+      <div class="asset-head"><h3>Favicon / icon ứng dụng<code>512 × 512, nền trong suốt</code></h3><button class="btn" data-dl="fav">Tải PNG</button></div>
+      <div class="stage" style="max-width:180px;background:repeating-conic-gradient(#1e293b 0 25%,#0f172a 0 50%) 0 0/20px 20px"><div class="scaler"><div class="ab" id="fav"><div class="mark"><span data-bind="initials">NA</span><i></i></div></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">File gốc đã xuất sẵn trong thư mục <code>brand/assets/</code>. Trang này dùng phông Google Fonts và thư viện html-to-image để tải PNG.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Fit each true-size artboard into its preview stage
+function fit(){
+  $$('.stage').forEach(st => {
+    const sc = st.querySelector('.scaler'), ab = sc.firstElementChild;
+    const k = st.clientWidth / ab.offsetWidth;
+    sc.style.transform = `scale(${k})`; st.style.height = ab.offsetHeight * k + 'px';
+  });
+}
+addEventListener('resize', fit);
+
+// Live binding from editor fields
+function wordmarkHTML(site){
+  const i = site.lastIndexOf('.');
+  return i > 0 ? `${esc(site.slice(0,i))}<b>${esc(site.slice(i))}</b>` : esc(site);
+}
+function bind(){
+  const v = { name:$('#f-name').value, initials:$('#f-initials').value.toUpperCase(), role:$('#f-role').value, site:$('#f-site').value, email:$('#f-email').value };
+  for (const k in v) $$(`[data-bind="${k}"]`).forEach(el => el.textContent = v[k]);
+  $$('[data-bind-html="wordmark"]').forEach(el => el.innerHTML = wordmarkHTML(v.site));
+  try { localStorage.setItem('brandkit', JSON.stringify(v)); } catch(e){}
+  fit();
+}
+try { const s = JSON.parse(localStorage.getItem('brandkit')||'null'); if (s) for (const k in s) { const f = $('#f-'+k); if (f) f.value = s[k]; } } catch(e){}
+$$('.editor input').forEach(i => i.addEventListener('input', bind));
+$('#f-name').addEventListener('change', () => {
+  // suggest initials from first + last word when user changes the name
+  const w = $('#f-name').value.trim().split(/\s+/); if (w.length > 1) { $('#f-initials').value = (w[0][0] + w[w.length-1][0]).toUpperCase(); bind(); }
+});
+
+$('#toggle-safe').onclick = e => { document.body.classList.toggle('show-safe'); e.target.textContent = document.body.classList.contains('show-safe') ? 'Ẩn vùng an toàn' : 'Hiện vùng an toàn'; };
+
+$$('[data-copy]').forEach(el => el.onclick = () => { navigator.clipboard?.writeText(el.dataset.copy); toast('Đã chép ' + el.dataset.copy); });
+
+$$('[data-dl]').forEach(b => b.onclick = async () => {
+  const id = b.dataset.dl, node = document.getElementById(id);
+  const wasSafe = document.body.classList.contains('show-safe'); document.body.classList.remove('show-safe');
+  b.disabled = true; const t = b.textContent; b.textContent = 'Đang xuất…';
+  try {
+    const url = await htmlToImage.toPng(node, { pixelRatio: 2, width: node.offsetWidth, height: node.offsetHeight, style:{transform:'none'} });
+    const a = document.createElement('a'); a.href = url; a.download = `${id}.png`; a.click();
+  } catch(e){ toast('Không xuất được, dùng file trong brand/assets'); console.error(e); }
+  b.disabled = false; b.textContent = t; if (wasSafe) document.body.classList.add('show-safe');
+});
+
+document.fonts.ready.then(bind); bind();
+</script>
+</body>
+</html>
